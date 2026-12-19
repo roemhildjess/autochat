@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "donutautochat",
+  "version": "${version}",
+  "name": "DonutAutoChat",
+  "description": "Client-Mod: sendet Nachrichten aus einer eigenen Liste automatisch in den Public Chat (mit Limits und Notfall-Stopp).",
+  "authors": ["Du"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["de.donutchat.DonutChatMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
