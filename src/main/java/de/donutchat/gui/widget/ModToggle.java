@@ -3,7 +3,6 @@ package de.donutchat.gui.widget;
 import de.donutchat.gui.Ui;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.text.Text;
 
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
@@ -14,12 +13,15 @@ public class ModToggle extends ButtonWidget {
     private float anim = -1;
 
     public ModToggle(int x, int y, BooleanSupplier state, Consumer<Boolean> setter) {
-        super(x, y, 30, 20, Text.empty(), b -> setter.accept(!state.getAsBoolean()), DEFAULT_NARRATION_SUPPLIER);
+        // voller Name: ButtonWidget.Text würde sonst net.minecraft.text.Text verdecken
+        super(x, y, 30, 20, net.minecraft.text.Text.empty(),
+                b -> setter.accept(!state.getAsBoolean()), DEFAULT_NARRATION_SUPPLIER);
         this.state = state;
+        setAlpha(0f); // Vanilla-Button-Textur ausblenden
     }
 
     @Override
-    public void renderWidget(DrawContext ctx, int mouseX, int mouseY, float delta) {
+    public void drawIcon(DrawContext ctx, int mouseX, int mouseY, float delta) {
         float target = state.getAsBoolean() ? 1f : 0f;
         if (anim < 0) anim = target;
         anim += (target - anim) * 0.3f;
